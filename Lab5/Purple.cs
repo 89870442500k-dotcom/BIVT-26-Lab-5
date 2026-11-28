@@ -339,7 +339,6 @@ namespace Lab5
                         matrix[i, j] = matrix[i, j + 1];
                         matrix[i, j + 1] = temp;
                     }
-
                 }
             }
             else if (mcal > k)
@@ -352,29 +351,33 @@ namespace Lab5
                         matrix[i, j] = matrix[i, j - 1];
                         matrix[i, j - 1] = temp;
                     }
-
                 }
             }
-            int[,] p = new int[1, rows];
+
             if (mrow < k)
             {
                 for (int i = mrow; i < k; i++)
                 {
-                    Array.Copy(matrix, i * rows, p, 0, rows);
-                    Array.Copy(matrix, (i + 1) * rows, matrix, i * rows, rows);
-                    Array.Copy(p, 0, matrix, (i + 1) * rows, rows);
+                    for (int j = 0; j < cols; j++)
+                    {
+                        int temp = matrix[i, j];
+                        matrix[i, j] = matrix[i + 1, j];
+                        matrix[i + 1, j] = temp;
+                    }
                 }
             }
             else if (mrow > k)
             {
                 for (int i = mrow; i > k; i--)
                 {
-                    Array.Copy(matrix, i * rows, p, 0, rows);
-                    Array.Copy(matrix, (i - 1) * rows, matrix, i * rows, rows);
-                    Array.Copy(p, 0, matrix, (i - 1) * rows, rows);
+                    for (int j = 0; j < cols; j++)
+                    {
+                        int temp = matrix[i, j];
+                        matrix[i, j] = matrix[i - 1, j];
+                        matrix[i - 1, j] = temp;
+                    }
                 }
             }
-
             // end
 
         }
